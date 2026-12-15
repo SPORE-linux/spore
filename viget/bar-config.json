@@ -1,0 +1,13 @@
+{
+  "color_mode": "auto",
+  "custom_color": "#7aa2f7",
+  "bar_opacity": 0.65,
+  "bar_tint": "dark",
+  "right_order": ["kbd", "bt", "vol", "wifi", "bat", "ram"],
+  "show_text": {"kbd": true, "vol": true, "bt": true, "wifi": true, "ram": true, "bat": true},
+  "preset": "custom",
+  "center_island": false,
+  "hover_preview": false,
+  "enabled_widgets": {"kbd": true, "bt": true, "vol": true, "wifi": true, "bat": true, "ram": true},
+  "clock_24h": true
+}
