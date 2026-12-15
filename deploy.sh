@@ -91,6 +91,7 @@ XFDESK
     fi
 
     # Генерируем автозапуск панели, свитчера и виджетов SPORE
+    printf "[Desktop Entry]\nType=Application\nName=spore-picom\nExec=/usr/local/bin/spore-picom\nOnlyShowIn=XFCE;\n" > "$H/.config/autostart/spore-picom.desktop"
     printf "[Desktop Entry]\nType=Application\nName=spore-bar\nExec=python3 /opt/spore/viget/spore-bar.py\nOnlyShowIn=XFCE;\n" > "$H/.config/autostart/spore-bar.desktop"
     printf "[Desktop Entry]\nType=Application\nName=spore-alttab\nExec=sh -c 'sleep 2 && exec python3 /opt/spore/switcher/spore-alttab.py'\nOnlyShowIn=XFCE;\n" > "$H/.config/autostart/spore-alttab.desktop"
     [ -f /opt/spore/notify/spore-notifyd.py ] && printf "[Desktop Entry]\nType=Application\nName=spore-notifyd\nExec=python3 /opt/spore/notify/spore-notifyd.py\nOnlyShowIn=XFCE;\n" > "$H/.config/autostart/spore-notifyd.desktop"
@@ -143,4 +144,9 @@ XPROF
 setup_home "/etc/skel" ""
 if [ -n "$USER_NAME" ] && [ -d "/home/$USER_NAME" ]; then
     setup_home "/home/$USER_NAME" "$USER_NAME"
+fi
+
+if [ "$USER_NAME" = "spore-setup" ] && [ -d /etc/lightdm ]; then
+    mkdir -p /etc/lightdm/lightdm.conf.d
+    printf "[Seat:*]\nautologin-user=spore-setup\nautologin-user-timeout=0\nuser-session=xfce\n" > /etc/lightdm/lightdm.conf.d/10-spore-oobe.conf
 fi
