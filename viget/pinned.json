@@ -1,14 +1,5 @@
 [
   {
-    "id": "simplescreenrecorder",
-    "name": "Simplescreenrecorder",
-    "classes": [
-      "simplescreenrecorder"
-    ],
-    "cmd": "simplescreenrecorder &",
-    "icon": "simplescreenrecorder"
-  },
-  {
     "id": "thunar",
     "name": "Файлы",
     "classes": [
@@ -16,15 +7,6 @@
     ],
     "cmd": "thunar &",
     "icon": "/usr/share/icons/spore/scalable/places/user-home.svg"
-  },
-  {
-    "id": "happ",
-    "name": "Happ",
-    "classes": [
-      "happ"
-    ],
-    "cmd": "happ &",
-    "icon": "happ"
   },
   {
     "id": "terminal",

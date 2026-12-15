@@ -1,5 +1,5 @@
-import sys; sys.path.insert(0, '/opt/spore'); from spore_i18n import tr
 #!/usr/bin/env python3
+import sys; sys.path.insert(0, '/opt/spore'); from spore_i18n import tr
 import math
 import os, sys, glob, colorsys, fcntl, json, signal, subprocess, time, threading
 

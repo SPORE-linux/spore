@@ -1,5 +1,5 @@
-from spore_i18n import tr
 #!/usr/bin/env python3
+from spore_i18n import tr
 import os, json, subprocess, colorsys, gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Wnck", "3.0")

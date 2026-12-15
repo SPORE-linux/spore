@@ -10,7 +10,14 @@ from gi.repository import Gtk, GdkPixbuf, Gio
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ICONS = os.path.join(BASE, "icons")
-PIN_FILE = os.path.join(BASE, "pinned.json")
+SHIPPED_PIN_FILE = os.path.join(BASE, "pinned.json")
+PIN_FILE = os.path.expanduser("~/.config/spore/pinned.json")
+if not os.path.exists(PIN_FILE) and os.path.exists(SHIPPED_PIN_FILE):
+    try:
+        os.makedirs(os.path.dirname(PIN_FILE), exist_ok=True)
+        import shutil as _sh; _sh.copy2(SHIPPED_PIN_FILE, PIN_FILE)
+    except Exception:
+        PIN_FILE = SHIPPED_PIN_FILE
 SHIPPED_CFG_FILE = os.path.join(BASE, "bar-config.json")
 CFG_FILE = os.path.expanduser("~/.config/spore/bar-config.json")
 WALLPAPER = os.path.expanduser("~/.cache/spore/wallpaper.png")
