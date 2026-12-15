@@ -146,7 +146,7 @@ if [ -n "$USER_NAME" ] && [ -d "/home/$USER_NAME" ]; then
     setup_home "/home/$USER_NAME" "$USER_NAME"
 fi
 
-if [ "$USER_NAME" = "spore-setup" ] && [ -d /etc/lightdm ]; then
+if [ -n "$USER_NAME" ] && [ -d /etc/lightdm ]; then
     mkdir -p /etc/lightdm/lightdm.conf.d
-    printf "[Seat:*]\nautologin-user=spore-setup\nautologin-user-timeout=0\nuser-session=xfce\n" > /etc/lightdm/lightdm.conf.d/10-spore-oobe.conf
+    printf "[Seat:*]\nautologin-user=%s\nautologin-user-timeout=0\nuser-session=xfce\n" "$USER_NAME" > /etc/lightdm/lightdm.conf.d/10-spore-autologin.conf
 fi

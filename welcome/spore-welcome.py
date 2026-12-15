@@ -126,7 +126,7 @@ class SporeWelcomeApp(Gtk.Window):
     def _open_theme(self): p = build_clean_theme_page(self.state, self._open_custom); p.show_all(); self._show_step("theme", p)
     def _open_custom(self): p = build_clean_custom_hint_page(self.state, self._open_tz); p.show_all(); self._show_step("custom", p)
     def _open_tz(self): p = build_clean_tz_page(self.state, self._open_wifi); p.show_all(); self._show_step("tz", p)
-    def _open_wifi(self): p = build_clean_wifi_page(self.state, self._open_profile); p.show_all(); self._show_step("wifi", p)
+    def _open_wifi(self): p = build_clean_wifi_page(self.state, self._open_finale); p.show_all(); self._show_step("wifi", p)
     def _open_profile(self): p = build_clean_profile_page(self.state, self._open_finale); self._show_step("profile", p)
     def _open_finale(self): p = build_clean_finale_page(self.state, self._finish); self._show_step("finale", p)
     def _finish(self):

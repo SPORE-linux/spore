@@ -516,7 +516,7 @@ class SporeRecoveryApp(Gtk.Window):
             if k == Gdk.KEY_Down and self.rb_split.get_sensitive(): self.rb_split.set_active(True); return True
             if k == Gdk.KEY_Left and self.rb_split.get_active(): self.scale_split.set_value(self.scale_split.get_value() - 5); return True
             if k == Gdk.KEY_Right and self.rb_split.get_active(): self.scale_split.set_value(self.scale_split.get_value() + 5); return True
-            if k in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self.b_do_next.get_sensitive(): self._start_install(); return True
+            if k in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self.b_do_next.get_sensitive(): self._switch_page("profile"); return True
         elif pg in ("wifi", "docs") and k == Gdk.KEY_Escape:
             self._switch_page("menu"); return True
         elif pg == "profile" and k == Gdk.KEY_Escape:
@@ -833,7 +833,7 @@ class SporeRecoveryApp(Gtk.Window):
         nav_do = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         bb_do = Gtk.Button(label=self.t("back")); bb_do.get_style_context().add_class("btn-mac"); bb_do.connect("clicked", lambda *_: self._go_disks())
         self.b_do_next = Gtk.Button(label=self.t("cont")); self.b_do_next.get_style_context().add_class("btn-lime")
-        self.b_do_next.connect("clicked", lambda *_: self._start_install())
+        self.b_do_next.connect("clicked", lambda *_: self._switch_page("profile"))
         nav_do.pack_start(bb_do, False, False, 0); nav_do.pack_end(self.b_do_next, False, False, 0)
         p_dopt.pack_end(nav_do, False, False, 0); self.stack.add_named(p_dopt, "disk_opts")
 
@@ -990,7 +990,7 @@ class SporeRecoveryApp(Gtk.Window):
 
         nav_c = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         bbc = Gtk.Button(label=self.t("back")); bbc.get_style_context().add_class("btn-mac")
-        bbc.connect("clicked", lambda *_: self._switch_page("disk_opts"))
+        bbc.connect("clicked", lambda *_: self._switch_page("profile"))
         bgo_inst = Gtk.Button(label={"ru": "Начать установку", "en": "Start Installation", "de": "Installation starten"}[self.lang]); bgo_inst.get_style_context().add_class("btn-lime")
         bgo_inst.connect("clicked", self._execute_install)
         nav_c.pack_start(bbc, False, False, 0); nav_c.pack_end(bgo_inst, False, False, 0)
@@ -1374,12 +1374,14 @@ class SporeRecoveryApp(Gtk.Window):
             self.lbl_prof_err.set_markup(f"<span foreground='#a3ff12' size='small'>{msgs[3]}</span>"); self.bi.set_sensitive(True)
 
     def _start_install(self, *_):
-        if not self.sel_disk: return
-        u, p, host = "spore-setup", "", "SPORE-OS"
+        u, p = self.e_user.get_text().strip().lower(), self.e_pass.get_text()
+        if not u or not p or not self.sel_disk: return
+        host = self.e_host.get_text().strip() or "SPORE-OS"
         os_lang = getattr(self, "target_os_lang", self.lang)
-        lays = "us,ru" if os_lang == "ru" else ("us,de" if os_lang == "de" else "us")
-        tz = "Europe/Moscow" if os_lang == "ru" else "UTC"
-        self.pending_cfg = {"disk": self.sel_disk, "username": u, "password": p, "hostname": host, "lang": os_lang, "xkb_layouts": lays, "tz": tz, "autologin": True, "split_gb": self.split_gb, "avatar_path": None}
+        kbd2 = self.cb_kbd2.get_active_id() or "us"
+        lays = os_lang if (kbd2 == "none" or kbd2 == os_lang) else f"{os_lang},{kbd2}"
+        tz = self.cb_tz.get_active_id() or "Europe/Moscow"
+        self.pending_cfg = {"disk": self.sel_disk, "username": u, "password": p, "hostname": host, "lang": os_lang, "xkb_layouts": lays, "tz": tz, "autologin": True, "split_gb": self.split_gb, "avatar_path": self.sel_avatar}
         C = {
             "ru": ("Система", "Накопитель", "Пользователь", "Графика и вход", "Автодрайверы GPU + Spore Lock", f"Разделение диска (+{self.split_gb} ГБ)", "Полная очистка (GPT + EFI/BIOS)", "Будет создан новый раздел под SPORE OS. Рекомендуем сохранить важные файлы.", f"<b>Внимание:</b> все разделы и данные на диске <b>{self.sel_disk}</b> будут удалены!"),
             "en": ("System", "Drive", "User", "Graphics &amp; Login", "Auto GPU Drivers + Spore Lock", f"Split disk (+{self.split_gb} GB)", "Full erase (GPT + EFI/BIOS)", "A new partition will be created for SPORE OS. Backup is recommended.", f"<b>Warning:</b> all partitions and data on <b>{self.sel_disk}</b> will be erased!"),
