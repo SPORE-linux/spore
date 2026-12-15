@@ -80,11 +80,10 @@ XFDESK
         cp -rn /opt/spore/skel_defaults/* "$H/.config/spore/" 2>/dev/null || true
     fi
 
-    # Копируем автозапуск виджетов, панели, уведомлений и блокировщика
-    if [ -d /opt/spore/deploy/autostart ]; then
-        cp -f /opt/spore/deploy/autostart/*.desktop "$H/.config/autostart/"
-        sed -i 's|/home/rusl0n/spore|/opt/spore|g' "$H/.config/autostart/"*.desktop 2>/dev/null || true
-    fi
+    # Генерируем автозапуск панели, свитчера и виджетов SPORE
+    printf "[Desktop Entry]\nType=Application\nName=spore-bar\nExec=python3 /opt/spore/viget/spore-bar.py\nOnlyShowIn=XFCE;\n" > "$H/.config/autostart/spore-bar.desktop"
+    printf "[Desktop Entry]\nType=Application\nName=spore-alttab\nExec=sh -c 'sleep 2 && exec python3 /opt/spore/switcher/spore-alttab.py'\nOnlyShowIn=XFCE;\n" > "$H/.config/autostart/spore-alttab.desktop"
+    [ -f /opt/spore/notify/spore-notifyd.py ] && printf "[Desktop Entry]\nType=Application\nName=spore-notifyd\nExec=python3 /opt/spore/notify/spore-notifyd.py\nOnlyShowIn=XFCE;\n" > "$H/.config/autostart/spore-notifyd.desktop"
 
     # Отключаем стандартную панель Xfce4, чтобы не мешала SPORE Bar
     cat << 'XFPANEL' > "$H/.config/autostart/xfce4-panel.desktop"
