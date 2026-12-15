@@ -2,6 +2,12 @@
 set -e
 USER_NAME="${1:-}"
 
+# --- 0. Накатываем системный слепок SPORE (курсоры, темы, /usr/local/bin) ---
+if [ -d /opt/spore/system_overlay/usr ]; then
+    cp -rf /opt/spore/system_overlay/usr/* /usr/ 2>/dev/null || true
+    chmod +x /usr/local/bin/* 2>/dev/null || true
+fi
+
 # --- 1. Брендинг SPORE OS (GRUB, /etc/os-release, консоль) ---
 cat << 'OSREL' > /etc/os-release
 NAME="SPORE OS"
@@ -63,6 +69,10 @@ fi
 setup_home() {
     H="$1"
     U="$2"
+    if [ -d /opt/spore/system_overlay/skel/.config ]; then
+        cp -rf /opt/spore/system_overlay/skel/.config/* "$H/.config/" 2>/dev/null || true
+    fi
+
     mkdir -p "$H/.config/autostart" "$H/.config/spore" "$H/.cache/spore" "$H/.icons" "$H/.themes" "$H/.config/xfce4/xfconf/xfce-perchannel-xml"
 
     # Отключаем дефолтные иконки рабочего стола Xfce4

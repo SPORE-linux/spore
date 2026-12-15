@@ -1,0 +1,5 @@
+#!/bin/sh
+case "$*" in
+    *--geometry*) exec /usr/bin/xfce4-terminal "$@" ;;
+    *) exec /usr/bin/xfce4-terminal --geometry=104x28 "$@" ;;
+esac

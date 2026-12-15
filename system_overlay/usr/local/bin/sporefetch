@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+import json, os, sys, socket
+os.environ.setdefault("NO_AT_BRIDGE", "1")
+from pathlib import Path
+
+def get_live_accent():
+    home = Path.home()
+    # 1. Проверяем режим в appearance.json (если выбран готовый паттерн, а не авто-обои)
+    app_cfg = home / ".config/spore/appearance.json"
+    theme_json = home / ".config/spore/theme.json"
+    use_preset = False
+    if app_cfg.exists():
+        try:
+            ac = json.loads(app_cfg.read_text(encoding="utf-8"))
+            mode = str(ac.get("accent_mode") or ac.get("mode") or "").lower()
+            if mode in ("preset", "custom", "manual", "theme"):
+                use_preset = True
+            for k in ("accent", "custom_accent", "accent_color"):
+                v = ac.get(k)
+                if use_preset and isinstance(v, str) and v.startswith("#") and len(v) == 7:
+                    return v
+        except Exception:
+            pass
+
+    if use_preset and theme_json.exists():
+        try:
+            tj = json.loads(theme_json.read_text(encoding="utf-8"))
+            for k in ("accent", "primary", "bg_active", "color"):
+                v = tj.get(k)
+                if isinstance(v, str) and v.startswith("#") and len(v) == 7:
+                    return v
+        except Exception:
+            pass
+
+    # 2. Берем живой акцент из bar_core.get_theme() (он уже учитывает режим панели/обоев)
+    try:
+        for p in ("/opt/spore/viget", "/opt/spore/viget"):
+            if p not in sys.path:
+                sys.path.insert(0, p)
+        from bar_core import get_theme
+        th = get_theme()
+        acc = th.get("accent") or th.get("accent_hex")
+        if isinstance(acc, str) and acc.startswith("#") and len(acc) == 7:
+            return acc
+        af = th.get("accent_f")
+        if isinstance(af, (list, tuple)) and len(af) >= 3:
+            r, g, b = [max(0, min(255, int(round(c * 255)))) for c in af[:3]]
+            return f"#{r:02x}{g:02x}{b:02x}"
+    except Exception:
+        pass
+
+    if theme_json.exists():
+        try:
+            tj = json.loads(theme_json.read_text(encoding="utf-8"))
+            for k in ("accent", "primary"):
+                v = tj.get(k)
+                if isinstance(v, str) and v.startswith("#") and len(v) == 7:
+                    return v
+        except Exception:
+            pass
+    return "#7ec30b"
+
+home = Path.home()
+cfg_path = home / ".config/fastfetch/config.jsonc"
+accent = get_live_accent()
+
+if cfg_path.exists():
+    try:
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        cfg.setdefault("logo", {}).setdefault("color", {})["1"] = accent
+        disp = cfg.setdefault("display", {}).setdefault("color", {})
+        disp["keys"] = accent
+        disp["title"] = accent
+        prof_f = home / ".config/spore/profile.json"
+        if prof_f.exists():
+            try:
+                nick = (json.loads(prof_f.read_text(encoding="utf-8")).get("display_name") or "").strip()
+                if nick and "modules" in cfg and cfg["modules"] and cfg["modules"][0] == "title":
+                    hn = socket.gethostname() or "SPORE-OS"
+                    cfg["modules"][0] = {"type": "custom", "format": f"{nick}@{hn}"}
+            except Exception:
+                pass
+        tmp_cfg = Path("/tmp/sporefetch-live.json")
+        tmp_cfg.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+        os.execvp("fastfetch", ["fastfetch", "--config", str(tmp_cfg), *sys.argv[1:]])
+    except Exception:
+        pass
+
+os.execvp("fastfetch", ["fastfetch", "--config", str(cfg_path), *sys.argv[1:]])

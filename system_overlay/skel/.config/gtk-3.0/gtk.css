@@ -1,0 +1,131 @@
+/* SPORE-DARK-SURFACE */
+window, .background, window:backdrop, .background:backdrop { background-color: #181a1e; color: #eef2f0; }
+headerbar, .titlebar, menubar, .menubar, toolbar, .primary-toolbar,
+headerbar:backdrop, .titlebar:backdrop, menubar:backdrop, .menubar:backdrop, toolbar:backdrop { background-image: none; background-color: #181a1e; color: #eef2f0; border-color: #262930; box-shadow: none; }
+.sidebar, .sidebar .view, placessidebar, placessidebar list, .thunar .sidebar .view { background-color: #131518; color: #d6e0da; }
+.view, iconview, treeview.view, textview text { background-color: #181a1e; color: #eef2f0; }
+entry, entry:backdrop { background-image: none; background-color: #22252b; color: #eef2f0; border-color: #2e323b; }
+menu, .menu, popover, .popup { background-color: #1e2127; color: #eef2f0; border: 1px solid #2e323b; }
+menuitem:hover, modelbutton:hover { background-color: #2a2e37; color: #ffffff; }
+
+
+/* SPORE-THEME-START */
+@define-color spore_accent #9e8ac2;
+@define-color theme_selected_bg_color #9e8ac2;
+@define-color theme_selected_fg_color #0b0e11;
+@define-color theme_unfocused_selected_bg_color #9e8ac2;
+@define-color theme_unfocused_selected_fg_color #0b0e11;
+@define-color selected_bg_color #9e8ac2;
+@define-color selected_fg_color #0b0e11;
+
+window.xfdesktop-window XfdesktopIconView.view,
+XfdesktopIconView.view .label,
+XfdesktopIconView .label {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    border: none;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.25px;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+window.xfdesktop-window XfdesktopIconView.view .rubberband,
+XfdesktopIconView.view rubberband,
+XfdesktopIconView.view .rubberband,
+XfdesktopIconView.rubberband,
+ExoIconView.view .rubberband,
+ExoIconView rubberband,
+ExoIconView.view.rubberband,
+ExoIconView.rubberband,
+XfdesktopIconView.view.rubberband,
+window.thunar ExoIconView.view.rubberband,
+.view .rubberband,
+.rubberband,
+rubberband {
+    background-color: alpha(#9e8ac2, 0.28);
+    border: 1px solid #9e8ac2;
+}
+
+window.xfdesktop-window XfdesktopIconView.view:selected,
+window.xfdesktop-window XfdesktopIconView.view:selected:focus,
+window.xfdesktop-window XfdesktopIconView.view:selected:backdrop,
+XfdesktopIconView.view:selected,
+XfdesktopIconView.view:selected:focus,
+XfdesktopIconView.view:selected:backdrop,
+XfdesktopIconView:selected,
+XfdesktopIconView:selected:focus,
+XfdesktopIconView:selected:backdrop,
+XfdesktopIconView.view:active,
+XfdesktopIconView .label:selected,
+XfdesktopIconView .label:selected:backdrop,
+XfdesktopIconView .label:active,
+window.thunar.thunar ExoIconView.view:selected,
+window.thunar.thunar ExoIconView.view:selected:focus,
+window.thunar.thunar ExoIconView.view:selected:backdrop,
+window.thunar.thunar ExoIconView:selected,
+window.thunar.thunar treeview.view:selected,
+window.thunar.thunar treeview.view:selected:focus,
+window.thunar.thunar .view:selected,
+window.thunar.thunar .view selection,
+window.thunar ExoIconView.view:selected,
+window.thunar ExoIconView.view:selected:focus,
+window.thunar ExoIconView.view:selected:backdrop,
+window.thunar iconview.view:selected,
+window.thunar iconview.view:selected:focus,
+window.thunar iconview:selected,
+window.thunar treeview.view:selected,
+window.thunar treeview.view:selected:focus,
+window.thunar treeview.view:selected:backdrop,
+window.thunar cell:selected,
+window.thunar cell:selected:focus,
+window.thunar .view:selected,
+window.thunar .view:selected:focus,
+window.thunar .view:selected:backdrop,
+window.thunar .view selection,
+.thunar .standard-view.frame widget.view:selected,
+.thunar .standard-view.frame widget.view:selected:focus,
+.thunar .standard-view.frame widget.view:selected:backdrop,
+.thunar .standard-view.frame treeview.view:selected,
+.thunar .standard-view.frame treeview.view:selected:focus,
+.thunar .sidebar .view *:selected,
+ExoIconView.view:selected,
+ExoIconView.view cell:selected,
+window.thunar ExoIconView.view cell:selected,
+ExoIconView.view:selected:focus,
+ExoIconView:selected,
+ExoIconView:selected:focus,
+ExoIconView:selected:backdrop,
+ExoIconView.view:selected:backdrop,
+iconview:selected,
+iconview:selected:focus,
+treeview.view:selected,
+treeview.view:selected:focus,
+row:selected,
+row:selected:focus,
+.view:selected,
+.view:selected:focus,
+.view:selected:backdrop,
+.view selection,
+.view selection:focus,
+selection,
+*:selected,
+*:selected:focus,
+*:selected:backdrop {
+    background-image: none;
+    background-color: #9e8ac2;
+    color: #0b0e11;
+}
+
+progressbar progress,
+scale highlight,
+checkbutton check:checked,
+radiobutton radio:checked {
+    background-image: none;
+    background-color: #9e8ac2;
+    border-color: #9e8ac2;
+}
+/* SPORE-THEME-END */
