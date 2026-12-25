@@ -62,6 +62,7 @@ def apply_live_update(force=False):
         print("[2/4] Syncing files to /opt/spore...")
         os.makedirs(OPT_DIR, exist_ok=True)
         subprocess.run(["rsync", "-a", "--delete", "--exclude=.git", "--exclude=*.pyc", "--exclude=__pycache__", "--exclude=oobe", f"{tmp_dir}/", f"{OPT_DIR}/"], check=True)
+        subprocess.run(["chmod", "-R", "a+rX", OPT_DIR], check=False)
 
         sudo_user = os.environ.get("SUDO_USER")
         if sudo_user and os.path.isdir(f"/home/{sudo_user}/spore"):
