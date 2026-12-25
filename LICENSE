@@ -1,0 +1,14 @@
+SPORE OS Desktop Ecosystem — Source-Available License
+Copyright (c) 2026 rusl0n (SPORE OS)
+
+1. Permitted Use:
+   You are free to view, study, modify, and use this source code for personal, non-commercial use on your own device (including customizing the top bar, widgets, lock screen, or installer for personal use).
+
+2. Restrictions:
+   - You MAY NOT redistribute, publish, or release any operating system, Linux distribution, ISO image, or commercial product derived from or bundling this source code.
+   - You MAY NOT sell, sublicense, or rebrand SPORE OS components as your own software or distribution.
+
+3. Third-Party Base Components:
+   Underlying Void Linux system packages, the Linux kernel, and third-party libraries remain licensed under their respective open-source licenses (GPL, MIT, BSD, etc.).
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

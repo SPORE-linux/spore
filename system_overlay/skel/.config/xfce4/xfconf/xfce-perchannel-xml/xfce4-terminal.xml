@@ -1,0 +1,16 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-terminal" version="1.0">
+  <property name="color-foreground" type="string" value="#e6ebf2"/>
+  <property name="color-background" type="string" value="#0d0f12"/>
+  <property name="color-cursor" type="string" value="#7ec30b"/>
+  <property name="color-selection-background" type="string" value="#7ec30b"/>
+  <property name="color-selection-use-default" type="bool" value="false"/>
+  <property name="font-name" type="string" value="Monospace 11"/>
+  <property name="misc-borders-default" type="bool" value="true"/>
+  <property name="misc-cursor-blinks" type="bool" value="true"/>
+  <property name="misc-cursor-shape" type="string" value="TERMINAL_CURSOR_SHAPE_BLOCK"/>
+  <property name="misc-menubar-default" type="bool" value="false"/>
+  <property name="scrolling-lines" type="uint" value="10000"/>
+  <property name="tab-activity-color" type="string" value="#7ec30b"/>
+</channel>
