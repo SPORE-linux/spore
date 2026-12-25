@@ -30,7 +30,7 @@ def raw_manifest_url(repo_url, branch):
 def check_remote():
     cfg = load_cfg()
     req = urllib.request.Request(raw_manifest_url(cfg["repo_url"], cfg["branch"]), headers={"User-Agent": "SPORE-Updater/0.0.3-alpha"})
-    with urllib.request.urlopen(req, timeout=8) as resp:
+    with urllib.request.urlopen(req, timeout=25) as resp:
         remote = json.loads(resp.read().decode("utf-8"))
     cur_v, rem_v = cfg.get("version", "0.0.3-alpha"), remote.get("version", "0.0.3-alpha")
     return {"current": cur_v, "remote": rem_v, "update_available": parse_ver(rem_v) > parse_ver(cur_v), "manifest": remote, "repo_url": cfg["repo_url"], "branch": cfg["branch"]}
