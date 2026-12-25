@@ -30,6 +30,38 @@ progressbar trough { background: #232730; border-radius: 99px; min-height: 6px; 
 progressbar progress { background: #a3e635; border-radius: 99px; }
 """
 
+import math, random
+
+class LichenSparks(Gtk.DrawingArea):
+    def __init__(self):
+        super().__init__()
+        self.set_can_focus(False)
+        self.pts = [self._new(random.random()) for _ in range(8)]
+        self.connect("draw", self._draw)
+        GLib.timeout_add(33, self._tick)
+
+    def _new(self, lf=0.0):
+        return [random.uniform(0.25, 0.43), random.uniform(0.12, 0.20), random.uniform(0.0012, 0.0026), random.uniform(0, 6.28), random.uniform(1.8, 3.0), lf]
+
+    def _tick(self):
+        for pt in self.pts:
+            pt[1] -= pt[2]; pt[3] += 0.07; pt[5] += 0.014
+            if pt[5] >= 1.0 or pt[1] < 0.03:
+                pt[:] = self._new(0.0)
+        self.queue_draw()
+        return True
+
+    def _draw(self, w, cr):
+        W, H = w.get_allocated_width(), w.get_allocated_height()
+        for x, y, _, ph, sz, lf in self.pts:
+            a = 0.95 * min(1.0, lf / 0.18) * max(0.0, 1.0 - max(0.0, (lf - 0.35) / 0.65))
+            if a <= 0.01: continue
+            px, py, r = x * W + math.sin(ph) * 2.5, y * H, sz * (1.0 - 0.25 * lf)
+            cr.set_source_rgba(0.75, 0.95, 0.39, a)
+            cr.move_to(px, py - r * 1.5); cr.curve_to(px, py, px, py, px + r * 1.5, py)
+            cr.curve_to(px, py, px, py, px, py + r * 1.5); cr.curve_to(px, py, px, py, px - r * 1.5, py)
+            cr.curve_to(px, py, px, py, px, py - r * 1.5); cr.fill()
+        return False
 class UpdateWindow(Gtk.Window):
     def __init__(self):
         super().__init__(title="System Update")
@@ -87,7 +119,7 @@ class UpdateWindow(Gtk.Window):
         self.btn_sp_upd.get_style_context().add_class("btn-primary"); self.btn_sp_upd.set_sensitive(False)
         self.btn_sp_upd.connect("clicked", lambda *_: self.install_spore())
         b1.pack_start(self.btn_chk1, False, False, 0); b1.pack_end(self.btn_sp_upd, False, False, 0); c1.pack_end(b1, False, False, 0)
-        self.stack.add_named(c1, "spore")
+        ov1 = Gtk.Overlay(); ov1.add(c1); spk = LichenSparks(); ov1.add_overlay(spk); ov1.set_overlay_pass_through(spk, True); self.stack.add_named(ov1, "spore")
 
         # --- Вкладка 2: Void Linux ---
         c2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10); c2.get_style_context().add_class("card")
@@ -122,7 +154,7 @@ class UpdateWindow(Gtk.Window):
             with open("/opt/spore/version.json", "r", encoding="utf-8") as f: data = json.load(f)
         except Exception: pass
         ver, code = data.get("version", "0.0.3-alpha"), data.get("codename", "Lichen")
-        self.lbl_sp_title.set_text(f"SPORE OS • {code}"); self.lbl_sp_badge.set_text(f"v{ver}")
+        self.lbl_sp_title.set_markup(f'SPORE OS • <span foreground="#a3e635">{GLib.markup_escape_text(str(code))}</span>'); self.lbl_sp_badge.set_text(f"v{ver}")
         self.lbl_log.set_text(data.get("changelog_ru" if self.ru else "changelog_en", ""))
 
     def check_all(self):
